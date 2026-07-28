@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио игровой студии Shellshock Games для RAID 2.">
+  <title>Shellshock Games — команда для RAID 2</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151b;
+      --text: #f5f2ea;
+      --muted: #a8a9b0;
+      --line: rgba(255,255,255,.12);
+      --accent: #ff725e;
+      --accent-2: #c7ff5e;
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 80% 10%, rgba(255,114,94,.16), transparent 27%),
+                  radial-gradient(circle at 10% 70%, rgba(199,255,94,.08), transparent 25%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { min-height: 110px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 16px; font-size: clamp(24px, 2.7vw, 38px); font-weight: 950; letter-spacing: .045em; line-height: 1; }
+    .logo-mark { flex: 0 0 auto; width: 50px; height: 50px; border: 11px solid var(--accent); border-radius: 50%; position: relative; }
+    .logo-mark::after { content: ""; position: absolute; width: 8px; height: 8px; background: var(--accent-2); border-radius: 50%; right: -12px; top: -11px; }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { min-height: 620px; padding: 92px 0 72px; display: grid; grid-template-columns: 1fr; gap: 60px; align-items: end; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+    h1 { margin: 18px 0 28px; font-size: clamp(58px, 8.7vw, 126px); line-height: .94; letter-spacing: -.065em; max-width: 1040px; }
+    h1 span { color: var(--accent); }
+    .hero-line { display: block; }
+    .hero-line:last-child { white-space: nowrap; }
+    .lead { max-width: 670px; color: #c9c9ce; font-size: clamp(18px, 2vw, 23px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn { padding: 15px 21px; border: 1px solid var(--line); border-radius: 999px; font-weight: 750; transition: .2s ease; }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--text); }
+    section { padding: 105px 0; }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 50px; align-items: start; }
+    .section-head.team-head { display: block; text-align: center; }
+    .section-head.team-head .kicker { margin-bottom: 14px; }
+    .kicker { color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(38px, 6vw, 76px); line-height: .98; letter-spacing: -.05em; }
+    .projects { display: grid; gap: 22px; }
+    .project { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+    .project-info { padding: 34px; }
+    .project-info h3 { font-size: 34px; margin: 0 0 14px; letter-spacing: -.04em; }
+    .project-info p { color: var(--muted); margin: 0; }
+    .project-link { display: inline-flex; width: fit-content; margin-top: 28px; color: var(--accent-2); font-weight: 800; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+    .carousel { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #050609; }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide img, .slide iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+    .video-link { display: block; width: 100%; height: 100%; position: relative; }
+    .video-link::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; padding-left: 6px; background: var(--accent); color: white; font-size: 32px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+    .video-label { position: absolute; left: 24px; top: 22px; z-index: 2; padding: 9px 13px; border-radius: 999px; background: rgba(8,9,12,.76); font-size: 13px; font-weight: 800; backdrop-filter: blur(8px); }
+    .carousel-controls { position: absolute; inset: auto 18px 18px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .carousel-btn { pointer-events: auto; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(8,9,12,.78); color: white; font-size: 21px; cursor: pointer; backdrop-filter: blur(8px); }
+    .carousel-btn:hover { background: var(--accent); }
+    .dots { display: flex; gap: 7px; pointer-events: auto; }
+    .dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; }
+    .dot.active { width: 24px; border-radius: 8px; background: white; }
+    .featured-info { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .featured-info .project-link { margin-top: 0; justify-self: end; }
+    .more-projects { display: grid; gap: 22px; margin-top: 22px; }
+    .game-card { min-height: 420px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; display: grid; grid-template-columns: 1.2fr .8fr; }
+    .game-card:nth-child(even) { grid-template-columns: .8fr 1.2fr; }
+    .game-card:nth-child(even) img { order: 2; }
+    .game-card img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; background: #050609; image-rendering: auto; }
+    .game-card > .carousel { aspect-ratio: auto; min-height: 420px; }
+    .game-card-content { padding: 38px; display: flex; flex: 1; flex-direction: column; justify-content: center; }
+    .game-card h3 { font-size: 34px; line-height: 1.05; margin: 0 0 14px; }
+    .game-card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .game-card .project-link { margin-top: auto; padding-top: 25px; border-bottom: 0; }
+    .itch-more { margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+    .itch-more p { color: var(--muted); margin: 5px 0 0; }
+    .profile-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .person { border-top: 1px solid var(--line); padding-top: 22px; }
+    .avatar { aspect-ratio: 1; border-radius: 50%; margin-bottom: 20px; background: linear-gradient(145deg, #242732, #101116); display: grid; place-items: center; color: var(--accent); font-size: clamp(24px, 3vw, 42px); font-weight: 900; letter-spacing: -.04em; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform: scale(1.04); }
+    .avatar-link { display: block; border-radius: 50%; }
+    .avatar-link .avatar { transition: transform .22s ease, box-shadow .22s ease; }
+    .avatar-link:hover .avatar, .avatar-link:focus-visible .avatar { transform: translateY(-5px); box-shadow: 0 0 0 3px var(--accent-2), 0 16px 40px rgba(0,0,0,.35); }
+    .person h3 { margin: 0 0 4px; }
+    .person p { margin: 0; color: var(--muted); font-size: 14px; }
+    .person .nickname { color: var(--text); font-weight: 800; margin-bottom: 10px; }
+    .person .achievements { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 7px; color: #d3d3d7; font-size: 13px; }
+    .person .achievements li::before { content: "— "; color: var(--accent); }
+    .person .achievements li.no-dash::before { visibility: hidden; }
+    .contact { margin: 80px auto 30px; padding: clamp(35px, 7vw, 80px); border-radius: 36px; background: var(--accent); color: #17100f; display: grid; grid-template-columns: 1.6fr .4fr; gap: 35px; align-items: end; }
+    .contact h2 { max-width: 800px; }
+    .contact p { max-width: 550px; font-size: 18px; }
+    .contact .kicker { font-size: clamp(22px, 3vw, 38px); font-weight: 950; letter-spacing: .04em; margin-bottom: 18px; }
+    .contact h2 { font-size: clamp(44px, 6.5vw, 82px); }
+    .contact .btn { background: #17100f; color: white; border-color: #17100f; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .tg-icon { width: 21px; height: 21px; fill: currentColor; }
+    footer { display: flex; justify-content: space-between; padding: 34px 0 45px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 70px; }
+      .hero-note { max-width: 220px; }
+      .section-head, .contact, .featured-info { grid-template-columns: 1fr; }
+      .featured-info .project-link { justify-self: start; }
+      .game-card, .game-card:nth-child(even) { grid-template-columns: 1fr; }
+      .game-card:nth-child(even) img { order: 0; }
+      .game-card img { height: auto; min-height: 0; aspect-ratio: 16/9; }
+      .game-card > .carousel { min-height: 0; aspect-ratio: 16/9; }
+      .itch-more { align-items: flex-start; flex-direction: column; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 24px, 1180px); }
+      h1 { font-size: clamp(43px, 13.4vw, 61px); line-height: 1; }
+      section { padding: 75px 0; }
+      .team-grid { grid-template-columns: 1fr; }
+      .avatar { width: min(260px, 78vw); aspect-ratio: 1; border-radius: 50%; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span>SHELLSHOCK GAMES</a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#projects">Проекты</a><a href="#team">Команда</a><a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <h1><span class="hero-line">Команда</span><span class="hero-line">для <span>RAID 2.</span></span></h1>
+        <p class="lead">Независимая команда разработчиков. Мы создаём неповторимые миры, динамичный геймплей и истории, к которым хочется возвращаться.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Наш проект</a><a class="btn" href="#team">Познакомиться с командой →</a></div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap reveal">
+      <div class="projects">
+        <article class="project">
+          <div class="carousel" aria-label="Галерея игры Диван-Царевич и Диво">
+            <div class="slide active"><img src="assets/divan-01.jpg" alt="Игровой процесс Диван-Царевич и Диво"></div>
+            <div class="slide"><img src="assets/divan-02.jpg" alt="Диалог с персонажем игры"></div>
+            <div class="slide"><img src="assets/divan-03.jpg" alt="Сражение в игре Диван-Царевич и Диво"></div>
+            <div class="slide"><img src="assets/divan-04.jpg" alt="Сказочный мир игры"></div>
+            <div class="slide video-slide"><a class="video-link" href="https://vkplay.ru/play/game/divan-carevich-i-divo-47287/" target="_blank" rel="noopener" aria-label="Смотреть видео на VK Play"><span class="video-label">Видео · смотреть на VK Play ↗</span><img src="assets/divan-video-preview.jpg" alt="Превью видео Диван-Царевич и Диво"></a></div>
+            <div class="carousel-controls"><button class="carousel-btn prev" aria-label="Предыдущий кадр">←</button><div class="dots" aria-label="Выбор кадра"></div><button class="carousel-btn next" aria-label="Следующий кадр">→</button></div>
+          </div>
+          <div class="project-info featured-info"><div><h3>Диван-Царевич и Диво</h3><p>2D экшен-платформер с динамичными боями, где игроку предстоит сразиться с легендами славянских сказок и вновь обрести смысл. Демоверсия уже доступна бесплатно.</p></div><a class="project-link" href="https://vkplay.ru/play/game/divan-carevich-i-divo-47287/" target="_blank" rel="noopener">Играть на VK Play ↗</a></div>
+        </article>
+      </div>
+      <div class="more-projects">
+        <article class="game-card">
+          <div class="carousel" aria-label="Галерея Candle VS Fruits"><div class="slide active"><img src="assets/candle-vs-fruits.jpg" alt="Главная обложка Candle VS Fruits"></div><div class="slide"><img src="assets/candle-01.jpg" alt="Скриншот Candle VS Fruits"></div><div class="slide"><img src="assets/candle-02.jpg" alt="Игровой процесс Candle VS Fruits"></div><div class="slide"><img src="assets/candle-03.jpg" alt="Мир Candle VS Fruits"></div><div class="carousel-controls"><button class="carousel-btn prev" aria-label="Предыдущий кадр">←</button><div class="dots"></div><button class="carousel-btn next" aria-label="Следующий кадр">→</button></div></div>
+          <div class="game-card-content"><h3>Candle VS Fruits</h3><p>Принц-Свеча спасает растительное королевство от наступающей тьмы.</p><a class="project-link" href="https://ninit.itch.io/candlevsfruits" target="_blank" rel="noopener">Открыть на itch.io ↗</a></div>
+        </article>
+        <article class="game-card">
+          <div class="carousel" aria-label="Галерея The Shell Shock"><div class="slide active"><img src="assets/shell-shock.gif" alt="Главная обложка The Shell Shock"></div><div class="slide"><img src="assets/shell-01.png" alt="Скриншот The Shell Shock"></div><div class="slide"><img src="assets/shell-02.png" alt="Игровой процесс The Shell Shock"></div><div class="slide"><img src="assets/shell-03.png" alt="Мир The Shell Shock"></div><div class="carousel-controls"><button class="carousel-btn prev" aria-label="Предыдущий кадр">←</button><div class="dots"></div><button class="carousel-btn next" aria-label="Следующий кадр">→</button></div></div>
+          <div class="game-card-content"><h3>The Shell Shock</h3><p>Сколько денег сегодня принесёт ваша черепаха? Небольшая игра с необычной идеей и пиксельной графикой.</p><a class="project-link" href="https://n0tkey.itch.io/the-shell-shock" target="_blank" rel="noopener">Открыть на itch.io ↗</a></div>
+        </article>
+        <article class="game-card">
+          <div class="carousel" aria-label="Галерея Again"><div class="slide active"><img src="assets/again.gif" alt="Главная обложка Again"></div><div class="slide"><img src="assets/again-01.gif" alt="Скриншот Again"></div><div class="slide"><img src="assets/again-02.gif" alt="Игровой процесс Again"></div><div class="slide"><img src="assets/again-03.gif" alt="Головоломка Again"></div><div class="carousel-controls"><button class="carousel-btn prev" aria-label="Предыдущий кадр">←</button><div class="dots"></div><button class="carousel-btn next" aria-label="Следующий кадр">→</button></div></div>
+          <div class="game-card-content"><h3>Again</h3><p>Мир перезапускается, а вы — нет. Пиксельная головоломка, в которой нужно перехитрить пространство и время.</p><a class="project-link" href="https://n0tkey.itch.io/again" target="_blank" rel="noopener">Открыть на itch.io ↗</a></div>
+        </article>
+      </div>
+      <div class="itch-more"><div><strong>Больше наших проектов</strong><p>Остальные игры и эксперименты собраны в профилях участников команды на itch.io.</p></div><div class="profile-links"><a class="btn" href="https://ninit.itch.io/" target="_blank" rel="noopener">Ninit ↗</a><a class="btn" href="https://n0tkey.itch.io/" target="_blank" rel="noopener">N0TKEY ↗</a><a class="btn" href="https://itch.io/profile/diabolic86" target="_blank" rel="noopener">Diabolic86 ↗</a></div></div>
+    </section>
+
+    <section id="team" class="wrap reveal">
+      <div class="section-head team-head"><div class="kicker">02 / Люди</div><h2>Наша команда</h2></div>
+      <div class="team-grid">
+        <article class="person"><a class="avatar-link" href="https://itch.io/profile/diabolic86" target="_blank" rel="noopener" aria-label="Открыть портфолио Diabolic86 на itch.io"><div class="avatar"><img src="assets/diabolic86.png" alt="Кабальнов Евгений Николаевич"></div></a><h3>Кабальнов Евгений Николаевич</h3><p class="nickname">Diabolic86</p><p>Организация · геймдизайн · код</p><ul class="achievements"><li>Красный диплом КФУ</li><li class="no-dash">Разработка видеоигр</li><li>Участник ИГРОПРОМ 2026</li><li>Участник VK Fest 2026</li></ul></article>
+        <article class="person"><a class="avatar-link" href="https://ninit.itch.io/" target="_blank" rel="noopener" aria-label="Открыть портфолио Ninit на itch.io"><div class="avatar"><img src="assets/ninit-avatar.png" alt="Ninit"></div></a><h3>Ninit</h3><p>3D-художник · аниматор · геймдизайн · код</p></article>
+        <article class="person"><a class="avatar-link" href="https://n0tkey.itch.io/" target="_blank" rel="noopener" aria-label="Открыть портфолио N0TKEY на itch.io"><div class="avatar"><img src="assets/n0tkey-avatar.png" alt="N0TKEY"></div></a><h3>N0TKEY</h3><p>2D-художник · пиксель-арт</p></article>
+        <article class="person"><div class="avatar"><img src="assets/roman-avatar.png" alt="Анопченко Роман"></div><h3>Анопченко Роман</h3><p>Композитор · саунд-дизайнер</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap contact reveal">
+      <div><div class="kicker" style="color:#17100f">P.S.</div><h2>Есть идея для сочного Roguelite — подробности лично.</h2><p>Напишите в Telegram, чтобы обсудить концепцию и возможное сотрудничество.</p></div>
+      <a class="btn" href="https://t.me/DiabolicRu" target="_blank" rel="noopener"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3a1.1 1.1 0 0 0-1.2-.16L2.9 9.94c-.8.31-.78 1.45.04 1.72l4.48 1.47 1.73 5.34c.25.78 1.25.98 1.78.35l2.5-2.97 4.64 3.42c.67.5 1.63.12 1.78-.7l2.2-14.18c.07-.4-.06-.8-.35-1.09ZM9.2 12.36l8.66-5.3-7.16 6.74-.42 3.13-1.08-4.57Z"/></svg>@DiabolicRu</a>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© <span id="year"></span> Shellshock Games</span><span>Портфолио команды для RAID 2</span></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), { threshold: .08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.carousel').forEach(carousel => {
+      const slides = [...carousel.querySelectorAll('.slide')];
+      const dots = carousel.querySelector('.dots');
+      let current = 0;
+      let timer;
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Кадр ${index + 1}`);
+        dot.addEventListener('click', () => show(index));
+        dots.appendChild(dot);
+      });
+      const show = index => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === current));
+        clearInterval(timer);
+        if (!slides[current].classList.contains('video-slide')) timer = setInterval(() => show(current + 1), 5000);
+      };
+      carousel.querySelector('.prev').addEventListener('click', () => show(current - 1));
+      carousel.querySelector('.next').addEventListener('click', () => show(current + 1));
+      timer = setInterval(() => show(current + 1), 5000);
+    });
+  </script>
+</body>
+</html>
